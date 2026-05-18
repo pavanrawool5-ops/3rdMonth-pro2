@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serverless Image Processor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Serverless Image Processor</h1>
+        <p class="subtitle">Event-driven cloud function simulation</p>
+    </header>
+
+    <div class="container">
+        <div class="glass-panel">
+            <div class="upload-section">
+                <input type="file" id="fileInput" accept="image/png, image/jpeg, image/webp">
+                <div class="upload-area" id="dropZone" onclick="document.getElementById('fileInput').click()">
+                    <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                    <div class="upload-text">Click or drag image to upload</div>
+                    <div class="upload-hint">Supports JPG, PNG, WEBP. Max 5MB.</div>
+                </div>
+
+                <div class="loader-container" id="loader">
+                    <div class="spinner"></div>
+                    <p>Processing via Cloud Function...</p>
+                </div>
+            </div>
+
+            <div class="results-area" id="resultsArea">
+                <div class="stats-panel">
+                    <div class="stat-item">
+                        <div class="stat-value" id="oldSize">0 KB</div>
+                        <div class="stat-label">Original Size</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="newSize">0 KB</div>
+                        <div class="stat-label">Processed Size</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="reduction">0%</div>
+                        <div class="stat-label">Reduction</div>
+                    </div>
+                </div>
+
+                <div class="images-grid">
+                    <div class="image-card">
+                        <h3>Raw Upload <span class="badge">S3 Bucket A</span></h3>
+                        <div class="image-wrapper">
+                            <img id="originalImg" src="" alt="Original">
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <h3>Processed <span class="badge">S3 Bucket B</span></h3>
+                        <div class="image-wrapper">
+                            <img id="processedImg" src="" alt="Processed">
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn" onclick="resetUI()">
+                        <i class="fa-solid fa-rotate-right"></i> Process Another
+                    </button>
+                    <a id="downloadBtn" href="#" download class="btn" style="margin-left: 1rem; background: rgba(255,255,255,0.1); color: white;">
+                        <i class="fa-solid fa-download"></i> Download Result
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="arch-diagram">
+            <h2 style="margin-bottom: 1rem; color: var(--text-muted);">Event-Driven Architecture</h2>
+            <div class="arch-nodes">
+                <div class="node">
+                    <i class="fa-solid fa-laptop-code"></i>
+                    <span>Client API</span>
+                </div>
+                <i class="fa-solid fa-arrow-right arrow"></i>
+                <div class="node">
+                    <i class="fa-solid fa-bucket"></i>
+                    <span>Raw Storage</span>
+                </div>
+                <i class="fa-solid fa-bolt arrow"></i>
+                <div class="node" style="border-color: var(--accent); background: rgba(139, 92, 246, 0.1);">
+                    <i class="fa-brands fa-aws"></i>
+                    <span>Cloud Function</span>
+                </div>
+                <i class="fa-solid fa-arrow-right arrow"></i>
+                <div class="node">
+                    <i class="fa-solid fa-bucket"></i>
+                    <span>Processed Storage</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
